@@ -437,4 +437,5 @@ The `Check version bumps` workflow fails a pull request that changes any of thes
 The `Daily link checker` workflow builds the site every day and checks every link on its pages, and in the Markdown documentation, with [lychee](https://github.com/lycheeverse/lychee).
 When a link is broken, it emails the failure from the Gmail account in the `MAIL_USERNAME` and `MAIL_PASSWORD` repository secrets (an [app password](https://support.google.com/accounts/answer/185833)).
 It also runs, without emailing, on pull requests that change the workflow itself.
+A DOI link is not followed to the publisher's page, since some publishers refuse automated requests: the workflow asks the [DOI registry](https://www.doi.org/the-identifier/resources/factsheets/doi-resolution-documentation) whether the DOI is registered instead, so a mistyped DOI still fails.
 To skip a link that cannot be checked automatically, add an `--exclude` pattern for it to the workflow.
