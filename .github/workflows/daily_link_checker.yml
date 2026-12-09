@@ -28,7 +28,10 @@ jobs:
       # dist/ is gitignored, which lychee would otherwise skip. The site links
       # to its pages without '.html', which the fallback extension resolves.
       # GitHub search links are generated from queries rather than written,
-      # and LinkedIn and npm refuse automated requests.
+      # and LinkedIn and npm refuse automated requests. So do some publishers
+      # (bioRxiv answers 403), so a DOI is looked up in the DOI registry, which
+      # answers 404 for an unregistered one, rather than followed to its page.
+      # GitHub sometimes answers the runner 503 for a page that exists.
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -39,8 +42,9 @@ jobs:
             --timeout 30
             --max-retries 5
             --retry-wait-time 5
-            --accept '100..=103,200..=299,429,502,504'
+            --accept '100..=103,200..=299,429,502..=504'
             --fallback-extensions html
+            --remap '^https://doi\.org/(10\..+)$ https://doi.org/api/handles/$1'
             --exclude '^https://github\.com/search\?'
             --exclude '^https://www\.linkedin\.com/'
             --exclude '^https://www\.npmjs\.com/'
